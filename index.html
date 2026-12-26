@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김해 5060·시니어 일자리</title>
+<style>
+:root{
+  color-scheme: light;
+  --ground:#F7F1E6;
+  --card:#FFFFFF;
+  --fill:#F0E8D9;
+  --text:#1B1815;
+  --quiet:#5A5349;
+  --accent:#7A3E0C;
+  --accent-press:#5F2F08;
+  --on-accent:#FFFFFF;
+  --bA-bg:#E2F0E3; --bA-tx:#1B5527;
+  --bB-bg:#FBE8CF; --bB-tx:#74400A;
+  --bC-bg:#DEEBF7; --bC-tx:#124A72;
+  --bJ-bg:#ECE3F6; --bJ-tx:#4A2A75;
+  --closed-bg:#FBEFD9; --closed-tx:#7A4A00;
+  --open-bg:#DFF0E1; --open-tx:#1B5527;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  font-size:18px;
+  line-height:1.5;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.hero{padding-top:22px}
+h1{margin:0 0 6px;font-size:28px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
+.meta{margin:0 0 16px;font-size:15px;color:var(--quiet)}
+
+.notice{background:var(--card);border-radius:20px;padding:18px 18px 16px;margin:0 0 16px}
+.notice h2{margin:0 0 6px;font-size:20px;line-height:1.35;display:flex;align-items:center;gap:8px}
+.notice h2 .dot{width:12px;height:12px;border-radius:50%;background:#B45309;flex:none}
+.notice p{margin:0 0 8px;font-size:17px}
+.notice p:last-child{margin-bottom:0}
+.notice b{font-weight:700}
+.notice .fast{display:inline-flex;align-items:center;min-height:48px;padding:0 16px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;margin-top:4px}
+.notice .fast:active{transform:scale(.97)}
+.notice .totals{margin:10px 0 0;font-size:14.5px;color:var(--quiet)}
+.nowrap{white-space:nowrap}
+
+details.panel{background:var(--card);border-radius:20px;margin:0 0 14px;overflow:hidden}
+main + .morehead{font-size:19px;font-weight:800;margin:24px 0 8px;padding:0 2px}
+details.panel > summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;font-size:19px;font-weight:700}
+details.panel > summary::-webkit-details-marker{display:none}
+details.panel > summary .chev{color:var(--quiet);font-size:15px;font-weight:600}
+details.panel[open] > summary .chev::before{content:"접기"}
+details.panel:not([open]) > summary .chev::before{content:"열어보기"}
+details.panel .body{padding:0 18px 18px;font-size:16px}
+.tbl{display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:start}
+.trow .k{font-weight:700}
+.trow .v{color:var(--text)}
+.trow .v small{display:block;color:var(--quiet);font-size:14px}
+.tsep{height:8px}
+.ul{margin:6px 0 0;padding-left:20px}
+.ul li{margin:2px 0}
+.note{color:var(--quiet);font-size:14.5px;margin:10px 0 0}
+.subhead{font-size:17px;font-weight:700;margin:14px 0 4px}
+.subhead:first-child{margin-top:0}
+
+.filters{position:relative;margin:0 0 10px}
+.flabel{margin:12px 0 6px;font-size:15px;font-weight:700;color:var(--quiet)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:0 15px;border:0;border-radius:999px;background:#FFFFFF;color:var(--text);font-size:17px;font-weight:700;cursor:pointer;transition:transform .12s ease-out, background .15s ease-out;display:inline-flex;align-items:center;gap:6px}
+.chip:active{transform:scale(.97)}
+.chip .n{font-size:14px;font-weight:600;color:var(--quiet)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.chip[aria-pressed="true"] .n{color:rgba(255,255,255,.85)}
+.chip.cond{background:var(--fill);border-radius:14px}
+.chip.cond[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.chip:focus-visible,.fav:focus-visible,.call:focus-visible,.src:focus-visible,.reset:focus-visible,.fast:focus-visible,.telrow:focus-visible,.sitelink:focus-visible,.goask:focus-visible,.totop:focus-visible{outline:3px solid #1B1815;outline-offset:2px}
+
+.resultbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px;padding:0 2px}
+.count{margin:0;font-size:16px;color:var(--quiet)}
+.count b{color:var(--text);font-size:18px}
+.reset{border:0;background:var(--fill);border-radius:12px;min-height:48px;padding:0 14px;font-weight:700;font-size:16px;cursor:pointer}
+.reset:active{transform:scale(.97)}
+
+#list{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.card{background:var(--card);border-radius:20px;padding:18px 18px 16px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.card .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700;line-height:1.4}
+.badge.A{background:var(--bA-bg);color:var(--bA-tx)}
+.badge.B{background:var(--bB-bg);color:var(--bB-tx)}
+.badge.C{background:var(--bC-bg);color:var(--bC-tx)}
+.badge.J{background:var(--bJ-bg);color:var(--bJ-tx)}
+.badge .sub{font-weight:600;margin-left:4px}
+.status{margin-left:auto;font-size:14.5px;font-weight:700;border-radius:999px;padding:4px 10px;line-height:1.4}
+.status.closed{background:var(--closed-bg);color:var(--closed-tx)}
+.status.open{background:var(--open-bg);color:var(--open-tx)}
+.card h3{margin:2px 0 0;font-size:21px;line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.org{margin:0;font-size:16px;color:var(--quiet);font-weight:600}
+.facts{margin:2px 0 0;display:grid;gap:4px}
+.fact{display:grid;grid-template-columns:62px 1fr;gap:8px;font-size:17px;align-items:start}
+.fact dt{color:var(--quiet);font-weight:600;font-size:15px;padding-top:3px}
+.fact dd{margin:0;font-weight:600}
+.fact dd .small{display:block;font-weight:400;font-size:14px;color:var(--quiet);margin-top:2px}
+.summary{margin:4px 0 0;font-size:18px;line-height:1.5}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0}
+.tags li{background:var(--fill);border-radius:999px;padding:4px 11px;font-size:15px;font-weight:700;color:#3A332A}
+.deadline{margin:4px 0 0;font-size:15px;color:var(--quiet)}
+.actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+.call{grid-column:1 / -1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;padding:6px 12px;border-radius:14px;background:var(--accent);color:var(--on-accent);text-decoration:none;line-height:1.25;transition:transform .12s ease-out}
+.call .ct{font-size:19px;font-weight:800}
+.call .cnum{font-size:15px;font-weight:600;opacity:.92;letter-spacing:.02em}
+.call:active{transform:scale(.97);background:var(--accent-press)}
+.fav{min-height:52px;border:0;border-radius:14px;background:var(--fill);font-size:17px;font-weight:700;padding:0 16px;cursor:pointer;transition:transform .12s ease-out}
+.fav:active{transform:scale(.97)}
+.fav[aria-pressed="true"]{background:#7A3E0C;color:#FFFFFF}
+.src{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;border-radius:14px;background:var(--fill);font-size:17px;font-weight:700;text-decoration:none}
+.src:active{transform:scale(.97)}
+
+.empty{background:var(--card);border-radius:20px;padding:28px 20px;text-align:center;font-size:17px}
+.empty .big{font-size:19px;font-weight:700;margin:0 0 6px}
+.empty .reset{margin-top:12px}
+
+footer{margin-top:26px}
+.foot-card{background:var(--card);border-radius:20px;padding:18px;margin:0 0 14px}
+.foot-card h2{margin:0 0 4px;font-size:20px}
+.foot-card p.lead{margin:0 0 8px;font-size:15px;color:var(--quiet)}
+.group{font-size:16px;font-weight:800;color:var(--accent);margin:14px 0 2px}
+.group:first-of-type{margin-top:6px}
+.telrow{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;min-height:56px;padding:8px 10px;margin:0 -10px;border-radius:14px;text-decoration:none}
+.telrow:active{transform:scale(.99);background:var(--fill)}
+.telrow .tname{font-size:17px;font-weight:700}
+.telrow .tnum{font-size:18px;font-weight:800;color:var(--accent);white-space:nowrap}
+.telrow .tnote{grid-column:1 / -1;font-size:14px;color:var(--quiet)}
+.sitelink{display:flex;align-items:center;min-height:52px;padding:0 10px;margin:0 -10px;border-radius:14px;font-size:16.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sitelink:active{background:var(--fill)}
+.goask{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-size:18px;font-weight:700;text-decoration:none;margin:0 0 14px;text-align:center;padding:8px 16px}
+.goask:active{transform:scale(.97)}
+.src-note{font-size:14px;color:var(--quiet);margin:0 0 8px}
+.totop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));min-height:48px;min-width:48px;padding:0 14px;border:0;border-radius:999px;background:#1B1815;color:#FFFFFF;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.22);display:none}
+.totop.show{display:block}
+.totop:active{transform:scale(.96)}
+
+@media (min-width:760px){
+  .wrap{padding:0 24px}
+  #list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  h1{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>김해 5060·시니어 일자리</h1>
+    <p class="meta">2026-12-26 기준 공개 자료 · 테스트 버전 (실제 모집 여부는 전화 확인)</p>
+
+    <div class="notice" role="note">
+      <h2><span class="dot" aria-hidden="true"></span>지금은 정기 접수 기간이 끝났어요</h2>
+      <p>오늘 노인일자리여기에서 확인한 김해시 2027년 공고 <b>83건</b>은 모두 <b>12월 15일</b>에 정기 접수가 마감됐어요(접수 중 0건).</p>
+      <p><b>취업지원사업(574명)</b>은 <b>연중 상시 모집</b>이라 지금도 전화로 문의할 수 있어요. 추가모집·대기 명단도 기관에 물어보세요.</p>
+      <a class="fast" href="tel:0553236588">☎️ 취업지원 문의 055-323-6588</a>
+      <p class="totals">2027년 김해시 전체 7,305명 — 공익활동(공공형) 4,453 · 역량활용(사회서비스형) 1,738 · 공동체(시장형) 540 · 취업지원 574</p>
+    </div>
+
+  </header>
+
+  <section class="filters" aria-label="동네와 조건으로 찾기">
+    <p class="flabel" id="lbl-region">1. 사는 동네 고르기 (하나만)</p>
+    <div class="chips" role="group" aria-labelledby="lbl-region" id="regionChips"></div>
+    <p class="flabel" id="lbl-cond">2. 원하는 조건 고르기 (여러 개 고를 수 있어요)</p>
+    <div class="chips" role="group" aria-labelledby="lbl-cond" id="condChips"></div>
+  </section>
+
+  <div class="resultbar">
+    <p class="count" id="count" aria-live="polite"></p>
+    <button class="reset" type="button" id="resetBtn" hidden>고른 조건 지우기</button>
+  </div>
+
+  <main id="list" aria-label="김해 시니어 일자리 목록"></main>
+
+  <h2 class="morehead">더 알아보기</h2>
+
+    <details class="panel">
+      <summary>2027년 김해시 노인일자리 한눈에 보기 <span class="chev"></span></summary>
+      <div class="body">
+        <div class="tbl">
+          <div class="trow"><span class="k">공익활동<br>(공공형)</span><span class="v">4,453명 · 65세 이상 기초연금(직역연금) 수급자<small>11개월 · 월 30시간(월 10일·하루 3시간) · 월 29만 원(시 안내 30만 원)</small></span></div>
+          <div class="trow"><span class="k">역량활용<br>(사회서비스형)</span><span class="v">1,738명 · 65세 이상(일부 사업 60세 이상)<small>10개월 · 월 60시간(월 22일·하루 3시간) · 월 770,400원(주휴수당 포함)</small></span></div>
+          <div class="trow"><span class="k">공동체사업단<br>(시장형)</span><span class="v">540명 · 60세 이상<small>연중 · 사업단마다 다름(하루 2~5시간) · 월 30만~70만 원대</small></span></div>
+          <div class="trow"><span class="k">취업지원<br>(취업알선)</span><span class="v">574명 · 60세 이상<small>연중 상시 모집 · 경비·청소 등 민간 일자리 연계</small></span></div>
+        </div>
+        <h3 class="subhead">2027년 사업 기간</h3>
+        <p style="margin:0">2027년 1월 6일 ~ 12월 31일 (공익활동 11개월, 역량활용 10개월, 공동체·취업지원 연중)</p>
+        <h3 class="subhead">신청 자격</h3>
+        <p style="margin:0">공익활동은 65세 이상 기초연금 수급자(기준을 충족하는 직역연금 수급자·배우자 포함), 역량활용은 65세 이상(일부 사업 60세 이상), 공동체사업단·취업지원은 60세 이상이에요.</p>
+        <h3 class="subhead">신청이 안 되는 경우</h3>
+        <ul class="ul">
+          <li>생계급여 수급자</li>
+          <li>건강보험 직장가입자</li>
+          <li>정부·지자체 일자리사업에 2개 이상 참여 중인 분</li>
+          <li>장기요양 1~5등급·인지지원등급(인지지원등급은 전문의 활동 가능 진단서가 있으면 가능)</li>
+        </ul>
+        <h3 class="subhead">준비물</h3>
+        <p style="margin:0">신분증, 참여신청서(접수처 비치), 주민등록등본 등</p>
+        <h3 class="subhead">접수 방법</h3>
+        <p style="margin:0">거주지 읍·면·동 행정복지센터 또는 수행기관(김해시니어클럽 등 8곳) 방문 · 노인일자리여기 온라인 접수</p>
+        <p class="note">출처: 김해시 2027년 노인일자리 및 사회활동 지원사업 참여자 모집 공고(2026-11-23) · 노인일자리여기 공고 83건. 활동비는 노인일자리여기 공고 표시가 월 29만 원, 김해시 보도자료는 월 30만 원이라 기관에 확인하세요.</p>
+      </div>
+    </details>
+
+    <details class="panel">
+      <summary>조건 태그는 이렇게 붙였어요 <span class="chev"></span></summary>
+      <div class="body">
+        <ul class="ul" style="padding-left:18px">
+          <li><b>주 2~3일</b> — 공고의 한 달 근무일이 8~12일인 사업</li>
+          <li><b>단시간(3~4시간)</b> — 공고의 하루 근무시간이 2~4시간인 사업</li>
+          <li><b>앉아서·가벼운 일</b> — 기관 안내에 사무·안내·상담·모니터링 중심으로 소개된 실내 지원 사업</li>
+          <li><b>초보 가능</b> — 공고에 별도 자격증·경력 요건이 없는 사업 (경험은 기관 상담에서 확인)</li>
+        </ul>
+        <p class="note">태그는 공고에 적힌 숫자와 기관 안내를 바탕으로 붙인 참고 표시예요. 실제 배치·자격은 기관 상담에서 확인하세요.</p>
+      </div>
+    </details>
+
+  <footer>
+    <div class="foot-card">
+      <h2>김해 주요 시니어 일자리 기관 전화번호</h2>
+      <p class="lead">전화를 누르면 바로 연결돼요. 기관 운영시간은 전화로 확인하세요.</p>
+      <h3 class="group">장유·율하 (서부권)</h3>
+<a class="telrow" href="tel:0553104800"><span class="tname">김해시서부노인종합복지관</span><span class="tnum">055-310-4800</span><span class="tnote">관동동 덕정로 115 (장유) · 공익활동 접수·상담</span></a>
+<h3 class="group">김해시 전역 · 상담</h3>
+<a class="telrow" href="tel:15443388"><span class="tname">노인일자리 상담 대표전화 (보건복지부)</span><span class="tnum">1544-3388</span><span class="tnote">일자리 상담 · 가까운 수행기관 안내</span></a>
+<a class="telrow" href="tel:15771923"><span class="tname">노인일자리여기 (한국노인인력개발원)</span><span class="tnum">1577-1923</span><span class="tnote">온라인 모집공고 검색·접수</span></a>
+<a class="telrow" href="tel:0553303298"><span class="tname">김해시 노인복지과 (노인일자리)</span><span class="tnum">055-330-3298</span><span class="tnote">김해시청 · 시 직영 일자리 문의</span></a>
+<a class="telrow" href="tel:0553103300"><span class="tname">김해시니어클럽</span><span class="tnum">055-310-3300</span><span class="tnote">흥동로 150 · 평일 09~18시</span></a>
+<a class="telrow" href="tel:0553236588"><span class="tname">김해노인일자리창출지원센터</span><span class="tnum">055-323-6588</span><span class="tnote">흥동로 150 · 취업지원사업 연중 상시 접수</span></a>
+<a class="telrow" href="tel:0553108400"><span class="tname">김해시노인종합복지관</span><span class="tnum">055-310-8400</span><span class="tnote">구산동 김해대로1902번길 12 (내외동·북부권)</span></a>
+<a class="telrow" href="tel:0553108500"><span class="tname">김해시동부노인종합복지관</span><span class="tnum">055-310-8500</span><span class="tnote">삼방동 신어산길 46</span></a>
+<a class="telrow" href="tel:0557242589"><span class="tname">김해가야시니어클럽</span><span class="tnum">055-724-2589</span><span class="tnote">진영읍 여래로20번길 56 (진영하모니타운 3층)</span></a>
+<a class="telrow" href="tel:0553363211"><span class="tname">대한노인회 김해시지회</span><span class="tnum">055-336-3211</span><span class="tnote">봉황동 가락로15번길 37 (김해시노인복지회관)</span></a>
+<a class="telrow" href="tel:0553424443"><span class="tname">효능원시니어지원센터 (콩시락)</span><span class="tnum">055-342-4443</span><span class="tnote">진영읍 · 공동체사업단 문의</span></a>
+    </div>
+
+    <div class="foot-card">
+      <h2>공식 사이트에서 직접 보기</h2>
+      <a class="sitelink" href="https://www.seniorro.or.kr/noin/main.do" target="_blank" rel="noopener">노인일자리여기 — 김해시 모집공고 검색</a>
+<a class="sitelink" href="https://ghsclub.or.kr/" target="_blank" rel="noopener">김해시니어클럽 · 김해노인일자리창출지원센터</a>
+<a class="sitelink" href="https://www.gimhae.go.kr/main.web" target="_blank" rel="noopener">김해시청</a>
+      <p class="lead" style="margin-top:8px">김해가야시니어클럽 홈페이지(www.ghgsclub.co.kr)는 보안인증서 문제로 앱에서 바로 열리지 않아요. 전화 055-724-2589로 문의하세요.</p>
+    </div>
+
+    <p class="src-note" style="text-align:center;font-size:15px;font-weight:700;color:var(--text);margin:0 0 14px">공개 자료 기반 비공식 정리본 (오류·추가 문의는 댓글 또는 기관 직접 문의)</p>
+
+    <p class="src-note">자료 출처: 노인일자리여기(seniorro.or.kr) 김해시 2027년 모집공고 83건 · 김해시 2027년 노인일자리 모집 안내(공고·보도자료) · 각 수행기관 공개 안내. 확인 시점 2026-12-26.</p>
+    <p class="src-note">한계: 실제 모집 여부·마감·추가모집은 실시간으로 반영되지 않아요. 금액·근무지는 기관에 전화로 확인하세요. 이 앱은 김해시나 기관의 공식 앱이 아닌 테스트 버전이에요.</p>
+  </footer>
+</div>
+
+<button class="totop" type="button" id="toTop" aria-label="맨 위로">▲ 맨 위로</button>
+
+<script>
+const CARDS = [{"id": "2027-002019", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "공공환경클린업", "org": "김해시서부노인종합복지관", "orgShort": "서부노인종합복지관", "reg": ["jangyu"], "loc": "장유·율하(장유1~3동)", "s": "공공시설(공원·공공기관) 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 160, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-002019&projType=A&instnId=0107083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-24"}, {"id": "2027-002032", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경로당지원사업", "org": "김해시서부노인종합복지관", "orgShort": "서부노인종합복지관", "reg": ["jangyu"], "loc": "장유·율하(장유1~3동)", "s": "장유 지역 경로당 환경정비·배식 지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 98, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-002032&projType=A&instnId=0107083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-24"}, {"id": "2027-002052", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "공원환경지킴이사업", "org": "김해시서부노인종합복지관", "orgShort": "서부노인종합복지관", "reg": ["jangyu"], "loc": "장유·율하(장유1~3동)", "s": "장유 일대 공원 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 90, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-002052&projType=A&instnId=0107083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-24"}, {"id": "2027-008117", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "아이지킴이3", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["jangyu"], "loc": "장유1동", "s": "장유1동 초등학교 통학로 교통안전 도우미", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 86, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-008117&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-002097", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "우리마을환경지킴이사업", "org": "김해시서부노인종합복지관", "orgShort": "서부노인종합복지관", "reg": ["jangyu"], "loc": "장유·율하(장유1~3동)", "s": "거리 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 70, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-002097&projType=A&instnId=0107083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-24"}, {"id": "2027-002138", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "도서관관리지원사업", "org": "김해시서부노인종합복지관", "orgShort": "서부노인종합복지관", "reg": ["jangyu"], "loc": "장유·율하(장유1~3동)", "s": "작은도서관 운영 지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 42, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-002138&projType=A&instnId=0107083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-24"}, {"id": "2027-015371", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "달보드레 팔판점 (실버카페)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["jangyu"], "loc": "관동동(장유)", "s": "실버카페 바리스타 — 음료 제조·판매·매장 관리 (달보드레 팔판점)", "sched": "월 8일 · 하루 4시간 · 연중", "pay": "월 470,800원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 15, "tags": ["d23", "short", "beginner"], "tel": "055-310-3327", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-015371&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-12-04"}, {"id": "2027-005470", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "달보드레 장유점 (실버카페)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["jangyu"], "loc": "대청동(장유)", "s": "실버카페 바리스타 — 음료 제조·판매·매장 관리 (달보드레 장유점)", "sched": "월 8일 · 하루 4시간 · 연중", "pay": "월 492,200원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 15, "tags": ["d23", "short", "beginner"], "tel": "055-310-3327", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005470&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005450", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "달보드레 석봉점 (실버카페)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["jangyu"], "loc": "무계동(장유)", "s": "실버카페 바리스타 — 음료 제조·판매·매장 관리 (달보드레 석봉점)", "sched": "월 8일 · 하루 4시간 · 연중", "pay": "월 449,400원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 7, "tags": ["d23", "short", "beginner"], "tel": "055-310-3327", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005450&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006906", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "아이돌보미3", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["jangyu"], "loc": "장유1동", "s": "장유1동 어린이집 환경정비·주방보조", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 95, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006906&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007624", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "시설지킴이2", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["jangyu"], "loc": "읍·면, 장유1동", "s": "공공기관 환경정비(읍·면·장유1동)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 168, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007624&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-008128", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "아이지킴이2", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["jangyu"], "loc": "읍 지역, 장유1동", "s": "초등학교 통학로 교통안전 도우미(읍·장유1동)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 89, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-008128&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-001114", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "우리마을환경지킴이사업", "org": "김해시노인종합복지관", "orgShort": "노인종합복지관", "reg": ["naeoe", "samsung"], "loc": "내외동·북부권(해반천 등)", "s": "해반천 등 마을 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 130, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-001114&projType=A&instnId=0000135", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-23"}, {"id": "2027-001008", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "공원환경지킴이사업", "org": "김해시노인종합복지관", "orgShort": "노인종합복지관", "reg": ["naeoe", "samsung"], "loc": "내외동·북부권", "s": "공원 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 120, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-001008&projType=A&instnId=0000135", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-23"}, {"id": "2027-001068", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경전철안전도우미사업", "org": "김해시노인종합복지관", "orgShort": "노인종합복지관", "reg": ["naeoe", "samsung"], "loc": "가야대역~봉황역 경전철역", "s": "경전철역 이용 안내(안전도우미)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 96, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-001068&projType=A&instnId=0000135", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-23"}, {"id": "2027-001076", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "아이깨끗해사업", "org": "김해시노인종합복지관", "orgShort": "노인종합복지관", "reg": ["naeoe", "samsung"], "loc": "내외동·북부권", "s": "장난감 살균·정리(아이깨끗해)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 56, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-001076&projType=A&instnId=0000135", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-23"}, {"id": "2027-001128", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경로당지원사업", "org": "김해시노인종합복지관", "orgShort": "노인종합복지관", "reg": ["naeoe", "samsung"], "loc": "내외동·북부권", "s": "경로당 지원 사업", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 51, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-001128&projType=A&instnId=0000135", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-23"}, {"id": "2027-001021", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "복지시설강사파견사업", "org": "김해시노인종합복지관", "orgShort": "노인종합복지관", "reg": ["naeoe", "samsung"], "loc": "내외동·북부권 복지시설", "s": "복지시설 강사 파견", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 12, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-001021&projType=A&instnId=0000135", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-23"}, {"id": "2027-007598", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "시설지킴이1", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["samsung"], "loc": "북부동(삼계·구산)", "s": "북부동 공공기관 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 199, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007598&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007821", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "아이지킴이1", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["samsung"], "loc": "북부·면지역", "s": "초등학교 통학로 교통안전 도우미(북부·면지역)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 100, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007821&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006274", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "달보드레 화정점 (실버카페)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["samsung"], "loc": "삼계동", "s": "실버카페 바리스타 — 음료 제조·판매·매장 관리 (달보드레 화정점)", "sched": "월 8일 · 하루 4시간 · 연중", "pay": "월 567,100원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 17, "tags": ["d23", "short", "beginner"], "tel": "055-310-3327", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006274&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-016909", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "달보드레 구산점 (실버카페)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["samsung"], "loc": "구산동", "s": "실버카페 바리스타 — 음료 제조·판매·매장 관리 (달보드레 구산점)", "sched": "월 8일 · 하루 4시간 · 연중", "pay": "월 353,100원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 10, "tags": ["d23", "short", "beginner"], "tel": "055-310-3327", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-016909&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-12-09"}, {"id": "2027-006783", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "아이돌보미2", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["samsung"], "loc": "북부동(삼계·구산)", "s": "북부동 어린이집 환경정비·주방보조", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 95, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006783&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-005654", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "행복스쿨1사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 전역", "s": "초등학교 통학로 스쿨존 안전지킴이(교통안전)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 224, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005654&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005625", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "실버체육시설지원사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 전역", "s": "체육시설(공공체육시설) 환경정비·지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 202, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005625&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005524", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "따손영양맘사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 초등학교", "s": "초등학교 급식도우미(따손영양맘)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 193, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005524&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005660", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "행복스쿨2사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 전역", "s": "초등학교 통학로 스쿨존 안전지킴이(교통안전)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 180, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005660&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005666", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "행복스쿨3사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 전역", "s": "초등학교 통학로 스쿨존 안전지킴이(교통안전)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 166, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005666&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005560", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "실버공공기관지원사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 공공기관", "s": "공공기관 환경정비·지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 137, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005560&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005641", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "우리고을문화재지원사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 문화재·유적지", "s": "문화재·유적지 환경정비·지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 78, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005641&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005571", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "실버복지시설지원사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 복지시설", "s": "복지시설 환경정비·지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 50, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005571&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-005545", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경로당지원사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 경로당", "s": "경로당 환경정비·배식 지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 50, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005545&projType=A&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-004694", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "클린은모닝사업", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 전 지역(공중·공원 화장실 115곳)", "s": "공중·공원 화장실 청소·위생관리 (클린은모닝)", "sched": "월 12일 · 하루 3시간 · 연중", "pay": "월 525,600원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 210, "tags": ["d23", "short", "beginner"], "tel": "055-310-3303", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-004694&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-25"}, {"id": "2027-004682", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "경로당 양곡 택배 배송(은모닝택배)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 전역 경로당", "s": "경로당 양곡 택배 배송 (은모닝택배)", "sched": "월 14일 · 하루 3시간 · 연중", "pay": "월 700,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 6, "tags": ["short", "beginner"], "tel": "055-310-3306", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-004682&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-25"}, {"id": "2027-005372", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "보육시설지원", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 어린이집", "s": "어린이집 환경정비·급식 지원(보육시설지원)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 420, "tags": ["short", "beginner"], "tel": "055-310-3304", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005372&projType=C&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006571", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "공공행정지원사업", "org": "김해노인일자리창출지원센터", "orgShort": "김해노인일자리창출지원센터", "reg": ["citywide"], "loc": "김해 전역 공공기관", "s": "공공기관 행정업무 보조 (60세 이상 가능)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "60세 이상 가능", "head": 242, "tags": ["short", "easy", "beginner"], "tel": "055-310-3333", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006571&projType=C&instnId=0001493", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-005386", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "교육시설지원", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 학교 등", "s": "교육시설(학교 등) 급식·환경 지원", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 120, "tags": ["short", "beginner"], "tel": "055-310-3304", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005386&projType=C&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006531", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "돌봄시설지원(꿈나래맘)", "org": "김해노인일자리창출지원센터", "orgShort": "김해노인일자리창출지원센터", "reg": ["citywide"], "loc": "김해 전역 돌봄시설", "s": "돌봄시설 운영업무 지원 (꿈나래맘)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 117, "tags": ["short", "beginner"], "tel": "055-310-3333", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006531&projType=C&instnId=0001493", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006569", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "시니어플러스", "org": "김해노인일자리창출지원센터", "orgShort": "김해노인일자리창출지원센터", "reg": ["citywide"], "loc": "김해 전역", "s": "상세 업무는 센터 문의 (역량활용 지원 사업)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 63, "tags": ["short", "beginner"], "tel": "055-310-3333", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006569&projType=C&instnId=0001493", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-007243", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "국민편의지원사업", "org": "김해노인일자리창출지원센터", "orgShort": "김해노인일자리창출지원센터", "reg": ["citywide"], "loc": "김해 전역", "s": "국민 편의 지원 사업 (60세 이상 가능, 상세 업무는 센터 문의)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "60세 이상 가능", "head": 36, "tags": ["short", "beginner"], "tel": "055-310-3333", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007243&projType=C&instnId=0001493", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-005432", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "장애인시설지원", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 장애인 복지시설", "s": "장애인 복지시설 업무·환경 지원", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 33, "tags": ["short", "beginner"], "tel": "055-310-3304", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005432&projType=C&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-007099", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "온누리지원사업", "org": "김해노인일자리창출지원센터", "orgShort": "김해노인일자리창출지원센터", "reg": ["citywide"], "loc": "김해 전역", "s": "상세 업무는 센터 문의 (역량활용 지원 사업)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 28, "tags": ["short", "beginner"], "tel": "055-310-3333", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007099&projType=C&instnId=0001493", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-005494", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "공공시설지원", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역 공공시설", "s": "공공시설 운영 지원 (60세 이상 가능, 상세 업무 기관 문의)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "60세 이상 가능", "head": 24, "tags": ["short", "beginner"], "tel": "055-310-3304", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005494&projType=C&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-007177", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "온동네초등돌봄지원", "org": "김해노인일자리창출지원센터", "orgShort": "김해노인일자리창출지원센터", "reg": ["citywide"], "loc": "김해 전역 초등학교", "s": "초등 돌봄(늘봄) 지원 (60세 이상 가능)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "60세 이상 가능", "head": 17, "tags": ["short", "beginner"], "tel": "055-310-3333", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007177&projType=C&instnId=0001493", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-005403", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "시니어연금가이드", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": ["citywide"], "loc": "김해 동 지역", "s": "연금 관련 안내·업무 지원 (60세 이상 가능)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "60세 이상 가능", "head": 3, "tags": ["short", "easy"], "tel": "055-310-3304", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005403&projType=C&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "chwieop", "type": "J", "tname": "취업지원", "tsub": "취업알선", "title": "취업지원사업 — 민간 취업 연계", "org": "김해노인일자리창출지원센터", "orgShort": "노인일자리창출지원센터", "reg": ["citywide"], "loc": "김해 전역(민간 사업장)", "s": "경비·청소 등 민간 일자리 알선·취업 연계 (연중 상시 모집, 공개 자료에서 한울인력뱅크로 안내)", "sched": "연중 상시 모집 · 근무시간은 일자리마다 다름", "pay": "일자리마다 다름", "payNote": "민간 사업장 급여 · 센터 문의", "age": "60세 이상", "head": 574, "tags": [], "tel": "055-323-6588", "url": "https://ghsclub.or.kr/", "status": "open", "deadline": "", "posted": ""}, {"id": "2027-007499", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "실버공공기관도우미", "org": "김해시 복지국 통합돌봄과", "orgShort": " 복지국 통합돌봄과", "reg": ["citywide"], "loc": "김해 전역(읍·면·동)", "s": "공공기관 지원 — 읍·면·동 행정복지센터에서 접수", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 197, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007499&projType=A&instnId=0000428", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007441", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "근린생활시설도우미", "org": "김해시 복지국 통합돌봄과", "orgShort": " 복지국 통합돌봄과", "reg": ["citywide"], "loc": "김해 전역(읍·면·동)", "s": "근린생활시설 지원 — 읍·면·동 행정복지센터에서 접수", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 167, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007441&projType=A&instnId=0000428", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006841", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "아이돌보미5", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": ["citywide"], "loc": "읍·면·동 유치원", "s": "유치원 보육시설 환경정비·주방보조", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 45, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006841&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007650", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "마을지킴이1", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "진영읍·진례면", "s": "진영·진례 마을 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 190, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007650&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007684", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "마을지킴이2", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "생림면·한림면", "s": "생림·한림 마을 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 165, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007684&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-004923", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경로당지원사업", "org": "(사)대한노인회 김해시지회", "orgShort": "대한노인회 지회", "reg": [], "loc": "면 지역 경로당", "s": "면 지역 경로당 환경정비·지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 155, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-004923&projType=A&instnId=0001397", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-007590", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경로당지킴이", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "진영읍·진례면·주촌면", "s": "경로당 환경정비·배식 지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 139, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007590&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007616", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "급식지킴이", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "근무지 기관 문의", "s": "급식 지원(배치 기관은 가야시니어클럽에 문의)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 128, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007616&projType=A&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007025", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "우리마을환경지킴이사업", "org": "김해시동부노인종합복지관", "orgShort": "동부노인종합복지관", "reg": [], "loc": "삼안·활천·불암동(신어천 등)", "s": "신어천 등 마을 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 103, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007025&projType=A&instnId=0002366", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007531", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경전철안전도우미사업", "org": "김해시동부노인종합복지관", "orgShort": "동부노인종합복지관", "reg": [], "loc": "불암역~부원역 경전철역", "s": "경전철역 이용 안내(안전도우미)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 96, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007531&projType=A&instnId=0002366", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-008768", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "경로당지원사업", "org": "김해시동부노인종합복지관", "orgShort": "동부노인종합복지관", "reg": [], "loc": "삼안·활천·불암동 일대", "s": "경로당 환경정비·배식 지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 94, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-008768&projType=A&instnId=0002366", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-28"}, {"id": "2027-008767", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "공공환경클린업사업", "org": "김해시동부노인종합복지관", "orgShort": "동부노인종합복지관", "reg": [], "loc": "삼안·활천·불암동 일대", "s": "공공시설 환경정비", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 62, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-008767&projType=A&instnId=0002366", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-28"}, {"id": "2027-007626", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "아이깨끗해사업", "org": "김해시동부노인종합복지관", "orgShort": "동부노인종합복지관", "reg": [], "loc": "삼안·활천·불암동 일대", "s": "장난감 살균·정리(아이깨끗해)", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 62, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007626&projType=A&instnId=0002366", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006999", "type": "A", "tname": "공익활동", "tsub": "공공형", "title": "도서관관리지원사업", "org": "김해시동부노인종합복지관", "orgShort": "동부노인종합복지관", "reg": [], "loc": "삼안·활천·불암동 일대", "s": "도서관 관리 지원", "sched": "월 10일 · 하루 3시간 · 11개월", "pay": "월 29만 원", "payNote": "공고 29만 원 · 김해시 안내 30만 원", "age": "65세 이상 · 기초연금 수급자", "head": 48, "tags": ["d23", "short", "beginner"], "tel": "055-330-3295", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006999&projType=A&instnId=0002366", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007074", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "해피클린", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "진영읍(진영산복로 199)", "s": "위생·청소 관리 사업단 (해피클린 — 유치원 위생관리 등)", "sched": "월 10일 · 하루 3시간 · 연중", "pay": "월 330,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 77, "tags": ["d23", "short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007074&projType=B&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-007091", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "손모아유통", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "진영읍(진영산복로 199)", "s": "유통·판매 사업단 (손모아유통)", "sched": "월 10일 · 하루 3시간 · 연중", "pay": "월 330,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 50, "tags": ["d23", "short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007091&projType=B&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-004396", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "노인공동사업장(행복두레)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": [], "loc": "근무지 기관 문의", "s": "노인공동사업장 운영 — 생산·판매 (행복두레)", "sched": "월 16일 · 하루 2시간 · 연중", "pay": "월 353,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 29, "tags": ["short", "beginner"], "tel": "055-310-3306", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-004396&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-25"}, {"id": "2027-007353", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "콩시락부원점", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "부원동(김해대로 2385번길 26)", "s": "콩나물국밥집 운영 (콩시락 부원점)", "sched": "월 7일 · 하루 4시간 · 연중", "pay": "월 308,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 18, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007353&projType=B&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006956", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "다올", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "진영읍(진영한빛도서관 북카페)", "s": "카페 매장 운영 — 음료 제조·판매", "sched": "월 7일 · 하루 5시간 · 연중", "pay": "월 385,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 16, "tags": ["beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006956&projType=B&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006960", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "콩시락국밥집(콩시락)", "org": "효능원시니어지원센터", "orgShort": "효능원시니어지원센터", "reg": [], "loc": "진영읍(효능원시니어지원센터)", "s": "콩나물국밥집 운영 (콩시락)", "sched": "월 10일 · 하루 3시간 · 연중", "pay": "월 460,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 15, "tags": ["d23", "short", "beginner"], "tel": "055-342-4443", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006960&projType=B&instnId=0002265", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-005429", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "달보드레 삼방점 (실버카페)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": [], "loc": "삼방동", "s": "실버카페 바리스타 — 음료 제조·판매·매장 관리 (달보드레 삼방점)", "sched": "월 8일 · 하루 5시간 · 연중", "pay": "월 470,800원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 12, "tags": ["d23", "beginner"], "tel": "055-310-3327", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-005429&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-009314", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "늘솜참기름", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "부원동(호계로 472번길)", "s": "참기름 제조·판매 (늘솜참기름)", "sched": "월 7일 · 하루 4시간 · 연중", "pay": "월 308,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 12, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-009314&projType=B&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-30"}, {"id": "2027-007234", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "늘솜코인빨래방", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "부원동(호계로 472번길)", "s": "코인빨래방 운영 (늘솜코인빨래방)", "sched": "월 10일 · 하루 3시간 · 연중", "pay": "월 330,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 12, "tags": ["d23", "short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007234&projType=B&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-004696", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "택배물류 분류작업(기업상생형)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": [], "loc": "주촌면", "s": "택배 물류 분류 작업 (기업상생형)", "sched": "월 12일 · 하루 4시간 · 연중", "pay": "월 590,000원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 10, "tags": ["d23", "short", "beginner"], "tel": "055-310-3306", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-004696&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-25"}, {"id": "2027-006188", "type": "B", "tname": "공동체사업단", "tsub": "시장형", "title": "달보드레 칠암점 (실버카페)", "org": "김해시니어클럽", "orgShort": "니어클럽", "reg": [], "loc": "삼방동(칠암도서관)", "s": "실버카페 바리스타 — 음료 제조·판매·매장 관리 (달보드레 칠암점)", "sched": "월 8일 · 하루 4시간 · 연중", "pay": "월 470,800원", "payNote": "사업단별로 다름 · 기관 확인", "age": "60세 이상", "head": 9, "tags": ["d23", "short", "beginner"], "tel": "055-310-3327", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006188&projType=B&instnId=0000971", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006637", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "아이돌보미1", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "진영읍", "s": "진영읍 어린이집 환경정비·주방보조", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 96, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006637&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006806", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "공공지원단", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의", "s": "공공기관 지원(기관 안내: 소방관서 급식소 운영 업무지원)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 88, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006806&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006969", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "아동돌보미", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "돌봄시설(기관 문의)", "s": "돌봄시설 환경정비·주방보조", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 55, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006969&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006207", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "복지지원단", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "노인복지시설 등", "s": "복지시설 방역·행정업무 보조(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 38, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006207&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006829", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "아이돌보미4", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "면 지역", "s": "면 지역 어린이집 환경정비·주방보조", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 35, "tags": ["short", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006829&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006094", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "돌봄지원단", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의", "s": "이용자 안내, 시설·프로그램실 관리, 업무지원(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 16, "tags": ["short", "easy", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006094&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-007052", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "일자리지원단4", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의", "s": "공익활동 참여자 모니터링·안전관리(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 15, "tags": ["short", "easy", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-007052&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006927", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "일자리지원단2", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의", "s": "공익활동 참여자 모니터링·안전관리(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 13, "tags": ["short", "easy", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006927&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006908", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "일자리지원단1", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의", "s": "공익활동 참여자 모니터링·안전관리(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 13, "tags": ["short", "easy", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006908&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006942", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "일자리지원단3", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의", "s": "공익활동 참여자 모니터링·안전관리(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 12, "tags": ["short", "easy", "beginner"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006942&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}, {"id": "2027-006409", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "김해가야티비", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "진영읍 등", "s": "복지·일자리 현장 취재, 영상 촬영·편집(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 8, "tags": ["short"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006409&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006239", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "생명의 전화", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의", "s": "자살예방 전화상담·전산입력(기관 안내, 상담교육 이수 요건)", "sched": "월 22일 · 하루 5시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 6, "tags": ["easy"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006239&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-26"}, {"id": "2027-006934", "type": "C", "tname": "역량활용", "tsub": "사회서비스형", "title": "금융지원단", "org": "김해가야시니어클럽", "orgShort": "김해가야시니어클럽", "reg": [], "loc": "기관 문의(새마을금고 등)", "s": "금융기관 고객응대, ATM·공과금 기기 이용 안내(기관 안내)", "sched": "월 22일 · 하루 3시간 · 10개월(공고 표시)", "pay": "월 770,400원", "payNote": "주휴수당 포함 · 기관 확인", "age": "65세 이상(일부 60세 이상)", "head": 5, "tags": ["short", "easy"], "tel": "055-724-2589", "url": "https://www.seniorro.or.kr/noin/jobDetail.do?jobId=2027-006934&projType=C&instnId=0252083", "status": "closed", "deadline": "2026-12-15", "posted": "2026-11-27"}];
+
+const REGIONS = [
+  {key:'all', label:'전체'},
+  {key:'jangyu', label:'장유·율하'},
+  {key:'naeoe', label:'내외동'},
+  {key:'samsung', label:'삼계·북부'},
+  {key:'citywide', label:'김해 전역'}
+];
+const CONDS = [
+  {key:'d23', label:'주 2~3일'},
+  {key:'short', label:'단시간(3~4시간)'},
+  {key:'easy', label:'앉아서·가벼운 일'},
+  {key:'beginner', label:'초보 가능'},
+  {key:'fav', label:'찜한 일자리만'}
+];
+const TAGLABEL = {d23:'주 2~3일', short:'단시간(3~4시간)', easy:'앉아서·가벼운 일', beginner:'초보 가능'};
+const FAV_PREFIX = 'gimhae-senior-jobs:fav:';
+
+let region = 'all';
+const conds = new Set();
+
+function isFav(id){ try { return localStorage.getItem(FAV_PREFIX + id) === '1'; } catch(e){ return false; } }
+function setFav(id, on){
+  try {
+    if (on) localStorage.setItem(FAV_PREFIX + id, '1');
+    else localStorage.removeItem(FAV_PREFIX + id);
+  } catch(e){}
+}
+function favCount(){ return CARDS.filter(c => isFav(c.id)).length; }
+
+function regionCount(key){
+  if (key === 'all') return CARDS.length;
+  return CARDS.filter(c => (c.reg || []).includes(key)).length;
+}
+function condCount(key){
+  if (key === 'fav') return favCount();
+  return CARDS.filter(c => (c.tags || []).includes(key)).length;
+}
+
+function renderChips(){
+  const rc = document.getElementById('regionChips');
+  rc.innerHTML = REGIONS.map(r =>
+    '<button type="button" class="chip" data-region="' + r.key + '" aria-pressed="' + (region === r.key) + '">' +
+    r.label + ' <span class="n">' + regionCount(r.key) + '</span></button>'
+  ).join('');
+  const cc = document.getElementById('condChips');
+  cc.innerHTML = CONDS.map(c =>
+    '<button type="button" class="chip cond" data-cond="' + c.key + '" aria-pressed="' + conds.has(c.key) + '">' +
+    c.label + ' <span class="n">' + condCount(c.key) + '</span></button>'
+  ).join('');
+}
+
+function filtered(){
+  return CARDS.filter(c => {
+    if (region !== 'all' && !(c.reg || []).includes(region)) return false;
+    for (const k of conds){
+      if (k === 'fav') { if (!isFav(c.id)) return false; }
+      else if (!(c.tags || []).includes(k)) return false;
+    }
+    return true;
+  });
+}
+
+function esc(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function cardHTML(c){
+  const fav = isFav(c.id);
+  const tags = (c.tags || []).map(t => '<li>' + esc(TAGLABEL[t] || t) + '</li>').join('');
+  const statusText = c.status === 'open' ? '연중 상시 모집' : '정기 접수 마감 (12/15)';
+  const deadline = c.status === 'open'
+    ? '<p class="deadline">공고 없이 연중 접수 · 전화 상담 후 진행</p>'
+    : '<p class="deadline">정기 접수 12/7~12/15 마감 · 결과는 기관 개별 안내</p>';
+  return '<article class="card" data-id="' + esc(c.id) + '">' +
+    '<div class="top"><span class="badge ' + esc(c.type) + '">' + esc(c.tname) + '<span class="sub">· ' + esc(c.tsub) + '</span></span>' +
+    '<span class="status ' + esc(c.status) + '">' + statusText + '</span></div>' +
+    '<h3>' + esc(c.title) + '</h3>' +
+    '<p class="org">' + esc(c.org) + '</p>' +
+    '<dl class="facts">' +
+      '<div class="fact"><dt>지역</dt><dd>' + esc(c.loc) + '</dd></div>' +
+      '<div class="fact"><dt>시간</dt><dd>' + esc(c.sched) + '</dd></div>' +
+      '<div class="fact"><dt>급여</dt><dd>' + esc(c.pay) + '<span class="small">' + esc(c.payNote) + '</span></dd></div>' +
+      '<div class="fact"><dt>나이</dt><dd>' + esc(c.age) + '</dd></div>' +
+      '<div class="fact"><dt>인원</dt><dd>' + esc(c.head) + '명</dd></div>' +
+    '</dl>' +
+    '<p class="summary">' + esc(c.s) + '</p>' +
+    '<ul class="tags">' + tags + '</ul>' +
+    deadline +
+    '<div class="actions">' +
+      '<a class="call" href="tel:' + esc(c.tel.replace(/[^0-9]/g,'')) + '"><span class="ct">☎️ 바로 전화 문의</span><span class="cnum">' + esc(c.tel) + '</span></a>' +
+      '<button type="button" class="fav" data-fav="' + esc(c.id) + '" aria-pressed="' + fav + '" aria-label="' + esc(c.title) + ' 찜하기">' + (fav ? '♥ 찜함' : '♡ 찜하기') + '</button>' +
+      '<a class="src" href="' + esc(c.url) + '" target="_blank" rel="noopener">원본 보기 ↗</a>' +
+    '</div>' +
+  '</article>';
+}
+
+function render(){
+  renderChips();
+  const list = filtered();
+  const total = CARDS.length;
+  document.getElementById('count').innerHTML = '공고 <b>' + total + '건</b> 중 <b>' + list.length + '건</b> 보는 중';
+  const hasFilter = region !== 'all' || conds.size > 0;
+  document.getElementById('resetBtn').hidden = !hasFilter;
+
+  const box = document.getElementById('list');
+  if (!list.length){
+    let msg = '조건에 맞는 공고가 없어요.';
+    let sub = '조건을 하나씩 줄여 보세요.';
+    if (conds.size === 1 && conds.has('fav')) { msg = '아직 찜한 일자리가 없어요.'; sub = '카드의 ♡ 찜하기를 누르면 여기에 모여요.'; }
+    box.innerHTML = '<div class="empty"><p class="big">' + msg + '</p><p>' + sub + '</p><button type="button" class="reset" id="emptyReset">고른 조건 모두 지우기</button></div>';
+    const er = document.getElementById('emptyReset');
+    if (er) er.addEventListener('click', resetAll);
+    return;
+  }
+  box.innerHTML = list.map(cardHTML).join('');
+}
+
+function resetAll(){
+  region = 'all';
+  conds.clear();
+  render();
+}
+
+document.getElementById('regionChips').addEventListener('click', function(e){
+  const b = e.target.closest('button[data-region]');
+  if (!b) return;
+  region = b.dataset.region;
+  render();
+});
+document.getElementById('condChips').addEventListener('click', function(e){
+  const b = e.target.closest('button[data-cond]');
+  if (!b) return;
+  const k = b.dataset.cond;
+  if (conds.has(k)) conds.delete(k); else conds.add(k);
+  render();
+});
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+document.getElementById('list').addEventListener('click', function(e){
+  const b = e.target.closest('button[data-fav]');
+  if (!b) return;
+  const id = b.dataset.fav;
+  setFav(id, !isFav(id));
+  render();
+});
+
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', function(){
+  if (window.scrollY > 900) toTop.classList.add('show'); else toTop.classList.remove('show');
+}, {passive:true});
+toTop.addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+render();
+</script>
+</body>
+</html>

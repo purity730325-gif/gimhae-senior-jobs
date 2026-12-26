@@ -150,6 +150,39 @@ footer{margin-top:26px}
 .totop.show{display:block}
 .totop:active{transform:scale(.96)}
 
+/* --- 상단 CTA · 탭 (2026-12-26 개편) --- */
+.cta{background:var(--card);border-radius:22px;padding:18px 18px 16px;margin:0 0 14px}
+.cta .kicker{margin:0 0 12px;font-size:21px;line-height:1.3;font-weight:800;color:var(--accent);letter-spacing:-.01em}
+.cta-call{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:98px;padding:12px 14px;border-radius:18px;background:var(--accent);color:var(--on-accent);text-decoration:none;text-align:center;transition:transform .12s ease-out}
+.cta-call:active{transform:scale(.98);background:var(--accent-press)}
+.cta-call:focus-visible{outline:3px solid #1B1815;outline-offset:3px}
+.cta-call .ic{font-size:20px;line-height:1.2}
+.cta-call .t{font-size:18px;font-weight:700;line-height:1.3}
+.cta-call .num{font-size:32px;font-weight:800;letter-spacing:.01em;line-height:1.2}
+.cta .sub{margin:12px 0 0;font-size:17px;font-weight:600;line-height:1.45}
+.cta .who{margin:4px 0 0;font-size:14.5px;color:var(--quiet)}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px}
+.tab{min-height:60px;border:0;border-radius:16px;background:var(--fill);color:var(--text);font-size:17px;font-weight:800;line-height:1.25;padding:6px 8px;cursor:pointer;transition:transform .12s ease-out}
+.tab small{display:block;font-size:13.5px;font-weight:600;opacity:.85;margin-top:2px}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.tab:active{transform:scale(.97)}
+.tab:focus-visible{outline:3px solid #1B1815;outline-offset:2px}
+.sechead{margin:2px 0 10px;padding:0 2px;font-size:20px;font-weight:800}
+.nowlist{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.nowcard .fact{grid-template-columns:70px 1fr}
+.center-extra{margin:2px 0 0;font-size:15px;color:var(--quiet);line-height:1.5}
+.toClosed{display:block;width:100%;min-height:60px;margin:16px 0 4px;padding:10px 16px;border:0;border-radius:16px;background:var(--fill);color:var(--text);font-size:17px;font-weight:800;line-height:1.4;text-align:center;cursor:pointer}
+.toClosed:active{transform:scale(.98)}
+.toClosed:focus-visible{outline:3px solid #1B1815;outline-offset:2px}
+.closed-note{background:var(--card);border-radius:18px;padding:14px 16px;margin:0 0 14px;font-size:16px;line-height:1.55}
+.closed-note b{font-weight:700}
+.badge.M{background:#E0EFEC;color:#12554B}
+.badge .sub{font-weight:600;margin-left:4px}
+@media (min-width:760px){
+  .nowlist{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nowcard.primary{grid-column:1 / -1}
+}
 @media (min-width:760px){
   .wrap{padding:0 24px}
   #list{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -167,29 +200,44 @@ footer{margin-top:26px}
     <h1>김해 5060·시니어 일자리</h1>
     <p class="meta">2026-12-26 기준 공개 자료 · 테스트 버전 (실제 모집 여부는 전화 확인)</p>
 
-    <div class="notice" role="note">
-      <h2><span class="dot" aria-hidden="true"></span>지금은 정기 접수 기간이 끝났어요</h2>
-      <p>오늘 노인일자리여기에서 확인한 김해시 2027년 공고 <b>83건</b>은 모두 <b>12월 15일</b>에 정기 접수가 마감됐어요(접수 중 0건).</p>
-      <p><b>취업지원사업(574명)</b>은 <b>연중 상시 모집</b>이라 지금도 전화로 문의할 수 있어요. 추가모집·대기 명단도 기관에 물어보세요.</p>
-      <a class="fast" href="tel:0553236588">☎️ 취업지원 문의 055-323-6588</a>
-      <p class="totals">2027년 김해시 전체 7,305명 — 공익활동(공공형) 4,453 · 역량활용(사회서비스형) 1,738 · 공동체(시장형) 540 · 취업지원 574</p>
-    </div>
-
+    <section class="cta" aria-label="지금 바로 문의·지원 가능한 김해 일자리">
+      <p class="kicker">지금 바로 문의·지원 가능한 김해 일자리</p>
+      <a class="cta-call" href="tel:0553236588">
+        <span class="ic" aria-hidden="true">☎️</span>
+        <span class="t">한울인력뱅크 상시 취업지원 전화</span>
+        <span class="num">055-323-6588</span>
+      </a>
+      <p class="sub">연중 상시 · 574명 모집 · 경비·청소 등 민간 일자리 맞춤 알선</p>
+      <p class="who">60세 이상 김해시 거주자 · 평일 09:00~18:00 · 흥동로 150 (김해노인일자리창출지원센터)</p>
+    </section>
   </header>
 
-  <section class="filters" aria-label="동네와 조건으로 찾기">
-    <p class="flabel" id="lbl-region">1. 사는 동네 고르기 (하나만)</p>
-    <div class="chips" role="group" aria-labelledby="lbl-region" id="regionChips"></div>
-    <p class="flabel" id="lbl-cond">2. 원하는 조건 고르기 (여러 개 고를 수 있어요)</p>
-    <div class="chips" role="group" aria-labelledby="lbl-cond" id="condChips"></div>
+  <nav class="tabs" role="tablist" aria-label="일자리 목록 고르기">
+    <button type="button" role="tab" id="tabNow" aria-controls="panelNow" aria-selected="true" class="tab">상시·문의 가능</button>
+    <button type="button" role="tab" id="tabClosed" aria-controls="panelClosed" aria-selected="false" class="tab" tabindex="-1">정기 공고 참고 83<small>12/15 마감 · 대기·추가모집 문의용</small></button>
+  </nav>
+
+  <section id="panelNow" role="tabpanel" aria-labelledby="tabNow">
+    <h2 class="sechead">모집·상시 문의 가능</h2>
+    <div class="nowlist" id="nowList"></div>
+    <button type="button" class="toClosed" id="toClosed">2027년 정기 공고 참고 보기 (83건 · 12/15 마감, 대기자·추가모집 문의용) →</button>
   </section>
 
-  <div class="resultbar">
-    <p class="count" id="count" aria-live="polite"></p>
-    <button class="reset" type="button" id="resetBtn" hidden>고른 조건 지우기</button>
-  </div>
+  <section id="panelClosed" role="tabpanel" aria-labelledby="tabClosed" hidden>
+    <p class="closed-note">아래 <b>83건</b>은 2027년 정기 접수가 <b>2026년 12월 15일</b>에 끝난 공고예요. <b>추가모집·대기자 문의용 참고 자료</b>로만 봐 주세요. 지금 문의할 수 있는 곳은 위 <b>‘상시·문의 가능’</b> 탭에 모아 두었어요.</p>
+    <section class="filters" aria-label="동네와 조건으로 찾기">
+      <p class="flabel" id="lbl-region">1. 사는 동네 고르기 (하나만)</p>
+      <div class="chips" role="group" aria-labelledby="lbl-region" id="regionChips"></div>
+      <p class="flabel" id="lbl-cond">2. 원하는 조건 고르기 (여러 개 고를 수 있어요)</p>
+      <div class="chips" role="group" aria-labelledby="lbl-cond" id="condChips"></div>
+    </section>
 
-  <main id="list" aria-label="김해 시니어 일자리 목록"></main>
+    <div class="resultbar">
+      <p class="count" id="count" aria-live="polite"></p>
+      <button class="reset" type="button" id="resetBtn" hidden>고른 조건 지우기</button>
+    </div>
+    <main id="list" aria-label="김해 시니어 일자리 목록"></main>
+  </section>
 
   <h2 class="morehead">더 알아보기</h2>
 
@@ -222,7 +270,7 @@ footer{margin-top:26px}
     </details>
 
     <details class="panel">
-      <summary>조건 태그는 이렇게 붙였어요 <span class="chev"></span></summary>
+      <summary>정기 공고 카드의 조건 태그는 이렇게 붙였어요 <span class="chev"></span></summary>
       <div class="body">
         <ul class="ul" style="padding-left:18px">
           <li><b>주 2~3일</b> — 공고의 한 달 근무일이 8~12일인 사업</li>
@@ -290,6 +338,71 @@ const CONDS = [
 const TAGLABEL = {d23:'주 2~3일', short:'단시간(3~4시간)', easy:'앉아서·가벼운 일', beginner:'초보 가능'};
 const FAV_PREFIX = 'gimhae-senior-jobs:fav:';
 
+/* 지금 바로 문의·지원 가능한 곳 (2026-12-26 확인, 공개 안내 기준) */
+const NOW = [
+  {
+    id: 'chwieop', kind: 'job', type: 'J', tname: '취업지원', tsub: '한울인력뱅크',
+    statusText: '연중 상시 모집',
+    title: '한울인력뱅크 취업지원사업 — 경비·청소 등 민간 일자리 알선',
+    org: '김해노인일자리창출지원센터',
+    loc: '김해 전역(민간 사업장) · 상담: 흥동로 150(흥동 415-4) 2층',
+    sched: '연중 상시 모집 · 근무시간은 일자리마다 다름',
+    pay: '일자리마다 다름', payNote: '민간 사업장 급여 · 상담 때 안내',
+    age: '60세 이상 (김해시 거주)',
+    head: '574명 모집',
+    s: '희망 근로 조건과 경력을 상담해 경비·청소 등 민간 일자리와 연결해 드려요. 연중 상시 접수라 12월 15일 정기 접수 기간이 지난 지금도 전화 상담을 받을 수 있어요.',
+    statusNote: '공고 없이 연중 접수 · 전화 상담 후 진행',
+    tel: '055-323-6588', url: 'https://ghsclub.or.kr/', urlLabel: '기관 홈페이지 보기 ↗', primary: true
+  },
+  {
+    id: 'jungjangnyeon-center', kind: 'center', tname: '중장년 취업', tsub: '40세 이상',
+    title: '중장년내일센터 김해 전담창구 — 재취업 상담·채용대행',
+    org: '김해고용복지+센터 2층',
+    loc: '김해시 호계로 441(부원동) 2층 · 경전철 부원역 도보 5~10분',
+    hours: '평일 09:00~18:00 (주말·공휴일 휴무)',
+    who: '40세 이상 중장년 (재직자·퇴직(예정)자·구직자)',
+    cost: '무료 상담',
+    s: '생애경력설계·전직·재취업 상담과 기업 채용대행 구인 접수를 무료로 해 드려요. 채용대행 문의 055-330-6498 · 센터 대표 055-330-6400.',
+    note: '2026-12-09에도 중장년내일센터 채용대행 구인 공고가 올라왔어요.',
+    tel: '055-330-6497', url: 'https://www.work24.go.kr/wk/u/a/1000/seniorConsultCenterInfo.do', urlLabel: '고용24 중장년내일센터 안내 보기 ↗'
+  },
+  {
+    id: 'gimhae-job-center', kind: 'center', tname: '시 일자리센터', tsub: '나이 제한 없음',
+    title: '김해시 일자리종합지원센터 — 구직등록·취업상담·일자리 알선',
+    org: '김해시청 행복민원청사 1층',
+    loc: '김해시 김해대로 2401(부원동) 김해시청 행복민원청사 1층',
+    hours: '평일 업무시간 (방문 전 전화로 확인)',
+    who: '나이 제한 없음 · 5060 구직자도 이용',
+    cost: '무료',
+    s: '구직신청서를 내고 희망 직종·근무 조건을 상담하면 맞는 업체를 연결해 드려요. 매주 새 구인정보(주간취업정보)도 올라와요.',
+    tel: '055-330-3426', url: 'https://www.gimhae.go.kr/main.web', urlLabel: '김해시청 누리집 보기 ↗'
+  },
+  {
+    id: 'senior-club', kind: 'center', tname: '일자리 상담', tsub: '60세 이상',
+    title: '김해시니어클럽 — 노인일자리 상담 창구',
+    org: '김해시니어클럽',
+    loc: '김해시 흥동로 150(흥동 415-4) 2층 · 김해노인일자리창출지원센터와 같은 건물',
+    hours: '평일 09:00~18:00',
+    who: '김해시 거주 60세 이상',
+    cost: '무료 상담',
+    s: '실버카페(달보드레) 등 공동체·시장형 사업단을 운영해요. 지금 자리가 있는지, 대기자 등록과 추가모집은 어떻게 하는지 전화로 물어보세요.',
+    note: '사무실 이전 계획 보도가 있어요 · 방문 전 전화로 위치 확인.',
+    tel: '055-310-3300', url: 'https://ghsclub.or.kr/', urlLabel: '기관 홈페이지 보기 ↗'
+  },
+  {
+    id: 'seobu-senior', kind: 'center', tname: '장유·율하 복지관', tsub: '60세 이상',
+    title: '김해시서부노인종합복지관 — 장유·율하 노인일자리 상담 창구',
+    org: '김해시서부노인종합복지관',
+    loc: '김해시 덕정로 115(관동동) · 장유·율하',
+    hours: '평일 (전화로 확인)',
+    who: '60세 이상 · 장유권(장유1~3동) 어르신',
+    cost: '무료 상담',
+    s: '장유권 노인일자리(공익활동 460명) 수행기관이에요. 대기자 등록·추가모집 여부와 복지관 프로그램을 055-310-4800으로 물어보세요.',
+    tel: '055-310-4800', url: 'https://www.ghwf.or.kr/', urlLabel: '김해시복지재단 누리집 보기 ↗'
+  }
+];
+const CLOSED = CARDS.filter(c => c.status !== 'open');
+
 let region = 'all';
 const conds = new Set();
 
@@ -300,15 +413,15 @@ function setFav(id, on){
     else localStorage.removeItem(FAV_PREFIX + id);
   } catch(e){}
 }
-function favCount(){ return CARDS.filter(c => isFav(c.id)).length; }
+function favCount(){ return CLOSED.filter(c => isFav(c.id)).length; }
 
 function regionCount(key){
-  if (key === 'all') return CARDS.length;
-  return CARDS.filter(c => (c.reg || []).includes(key)).length;
+  if (key === 'all') return CLOSED.length;
+  return CLOSED.filter(c => (c.reg || []).includes(key)).length;
 }
 function condCount(key){
   if (key === 'fav') return favCount();
-  return CARDS.filter(c => (c.tags || []).includes(key)).length;
+  return CLOSED.filter(c => (c.tags || []).includes(key)).length;
 }
 
 function renderChips(){
@@ -325,7 +438,7 @@ function renderChips(){
 }
 
 function filtered(){
-  return CARDS.filter(c => {
+  return CLOSED.filter(c => {
     if (region !== 'all' && !(c.reg || []).includes(region)) return false;
     for (const k of conds){
       if (k === 'fav') { if (!isFav(c.id)) return false; }
@@ -370,8 +483,8 @@ function cardHTML(c){
 function render(){
   renderChips();
   const list = filtered();
-  const total = CARDS.length;
-  document.getElementById('count').innerHTML = '공고 <b>' + total + '건</b> 중 <b>' + list.length + '건</b> 보는 중';
+  const total = CLOSED.length;
+  document.getElementById('count').innerHTML = '정기 공고 <b>' + total + '건</b> 중 <b>' + list.length + '건</b> 보는 중';
   const hasFilter = region !== 'all' || conds.size > 0;
   document.getElementById('resetBtn').hidden = !hasFilter;
 
@@ -424,7 +537,73 @@ toTop.addEventListener('click', function(){
   window.scrollTo({top:0, behavior:'smooth'});
 });
 
-render();
+function nowCardHTML(c){
+  if (c.kind === 'job'){
+    return '<article class="card nowcard primary" data-id="' + esc(c.id) + '">' +
+      '<div class="top"><span class="badge ' + esc(c.type) + '">' + esc(c.tname) + '<span class="sub">· ' + esc(c.tsub) + '</span></span>' +
+      '<span class="status open">' + esc(c.statusText) + '</span></div>' +
+      '<h3>' + esc(c.title) + '</h3>' +
+      '<p class="org">' + esc(c.org) + '</p>' +
+      '<dl class="facts">' +
+        '<div class="fact"><dt>지역</dt><dd>' + esc(c.loc) + '</dd></div>' +
+        '<div class="fact"><dt>시간</dt><dd>' + esc(c.sched) + '</dd></div>' +
+        '<div class="fact"><dt>급여</dt><dd>' + esc(c.pay) + '<span class="small">' + esc(c.payNote) + '</span></dd></div>' +
+        '<div class="fact"><dt>나이</dt><dd>' + esc(c.age) + '</dd></div>' +
+        '<div class="fact"><dt>인원</dt><dd>' + esc(c.head) + '</dd></div>' +
+      '</dl>' +
+      '<p class="summary">' + esc(c.s) + '</p>' +
+      '<p class="deadline">' + esc(c.statusNote) + '</p>' +
+      '<div class="actions">' +
+        '<a class="call" href="tel:' + esc(c.tel.replace(/[^0-9]/g,'')) + '"><span class="ct">☎️ 바로 전화 문의</span><span class="cnum">' + esc(c.tel) + '</span></a>' +
+        '<a class="src" style="grid-column:1 / -1" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.urlLabel) + '</a>' +
+      '</div>' +
+    '</article>';
+  }
+  return '<article class="card nowcard" data-id="' + esc(c.id) + '">' +
+    '<div class="top"><span class="badge M">' + esc(c.tname) + '<span class="sub">· ' + esc(c.tsub) + '</span></span>' +
+    '<span class="status open">상시 상담 창구</span></div>' +
+    '<h3>' + esc(c.title) + '</h3>' +
+    '<p class="org">' + esc(c.org) + '</p>' +
+    '<dl class="facts">' +
+      '<div class="fact"><dt>위치</dt><dd>' + esc(c.loc) + '</dd></div>' +
+      '<div class="fact"><dt>운영시간</dt><dd>' + esc(c.hours) + '</dd></div>' +
+      '<div class="fact"><dt>대상</dt><dd>' + esc(c.who) + '</dd></div>' +
+      '<div class="fact"><dt>비용</dt><dd>' + esc(c.cost) + '</dd></div>' +
+    '</dl>' +
+    '<p class="summary">' + esc(c.s) + '</p>' +
+    (c.note ? '<p class="center-extra">' + esc(c.note) + '</p>' : '') +
+    '<div class="actions">' +
+      '<a class="call" href="tel:' + esc(c.tel.replace(/[^0-9]/g,'')) + '"><span class="ct">☎️ 바로 전화 문의</span><span class="cnum">' + esc(c.tel) + '</span></a>' +
+      '<a class="src" style="grid-column:1 / -1" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.urlLabel) + '</a>' +
+    '</div>' +
+  '</article>';
+}
+
+function renderNow(){
+  document.getElementById('nowList').innerHTML = NOW.map(nowCardHTML).join('');
+}
+
+function setTab(t){
+  const isNow = t === 'now';
+  document.getElementById('tabNow').setAttribute('aria-selected', String(isNow));
+  document.getElementById('tabClosed').setAttribute('aria-selected', String(!isNow));
+  document.getElementById('tabNow').tabIndex = isNow ? 0 : -1;
+  document.getElementById('tabClosed').tabIndex = isNow ? -1 : 0;
+  document.getElementById('panelNow').hidden = !isNow;
+  document.getElementById('panelClosed').hidden = isNow;
+  if (!isNow) render();
+}
+
+document.getElementById('tabNow').addEventListener('click', function(){ setTab('now'); });
+document.getElementById('tabClosed').addEventListener('click', function(){ setTab('closed'); });
+document.getElementById('toClosed').addEventListener('click', function(){
+  setTab('closed');
+  const p = document.getElementById('panelClosed');
+  if (p && p.scrollIntoView) p.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+renderNow();
+setTab('now');
 </script>
 </body>
 </html>
